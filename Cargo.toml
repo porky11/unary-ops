@@ -1,0 +1,18 @@
+[package]
+name = "unary-ops"
+description = "Postfix in-place unary operators: toggle and negate"
+license = "MIT OR Apache-2.0"
+version = "0.1.0"
+authors = ["p <p@p11c.xyz>"]
+edition = "2024"
+repository = "https://github.com/porky11/unary-ops"
+
+[lints.rust]
+warnings = { level = "deny", priority = -2 }
+
+[lints.clippy]
+nursery = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+missing_transmute_annotations = "deny"
+unwrap_used = "deny"
+expect_used = "deny"
