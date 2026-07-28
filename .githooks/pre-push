@@ -1,4 +1,10 @@
 #!/bin/sh
+
+for dir in .. ../.. ../../..; do
+    [ -x "$dir/check-allows.sh" ] || continue
+    "$dir/check-allows.sh" || exit 1
+    break
+done
 set -e
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
