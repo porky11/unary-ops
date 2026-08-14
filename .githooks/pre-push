@@ -8,3 +8,13 @@ done
 set -e
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
+
+lines=$(git ls-files -z '*.rs' | xargs -0 cat | wc -l)
+if [ "$lines" -gt 100000 ]; then
+    echo "pre-push: $lines lines of Rust, over the hard limit of 100000" >&2
+    echo "pre-push: split something out into its own crate before pushing" >&2
+    exit 1
+fi
+if [ "$lines" -gt 50000 ]; then
+    echo "pre-push: $lines lines of Rust, over the soft limit of 50000 - time to split something out" >&2
+fi
